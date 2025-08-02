@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Health Symptom Checker</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #b2dfdb, #e0f7fa);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    header {
+      text-align: center;
+      padding: 30px 20px 10px;
+    }
+
+    header img {
+      width: 100px;
+      height: auto;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      color: #00695c;
+      font-size: 2rem;
+    }
+
+    .container {
+      background: #ffffffcc;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      width: 90%;
+      max-width: 600px;
+    }
+
+    label {
+      font-weight: bold;
+      color: #004d40;
+      display: block;
+      margin-bottom: 8px;
+      text-align: left;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      font-size: 1rem;
+      margin-bottom: 15px;
+      border: 1px solid #00796b;
+      border-radius: 6px;
+    }
+
+    button {
+      background-color: #00796b;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      font-size: 1rem;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #004d40;
+    }
+
+    #result {
+      display: none;
+      margin-top: 20px;
+      background-color: #b2ebf2;
+      padding: 15px;
+      border-radius: 8px;
+      color: #004d40;
+      font-weight: bold;
+    }
+
+    footer {
+      margin-top: auto;
+      padding: 15px;
+      text-align: center;
+      background-color: #004d40;
+      color: white;
+      width: 100%;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="logo.png" alt="Health Logo" />
+    <h1>Smart Health Symptom Checker</h1>
+  </header>
+
+  <div class="container">
+    <label for="symptoms">Enter your symptoms (comma separated):</label>
+    <input type="text" id="symptoms" placeholder="e.g. fever, cough, sore throat" />
+    <button id="check-btn">Check Possible Condition</button>
+    <div id="result"></div>
+  </div>
+
+  <footer>© 2025 Designed by Dr. Lakshmi Gandi</footer>
+
+  <script>
+    function analyzeSymptoms(symptomText) {
+      const symptoms = symptomText.toLowerCase().split(',').map(s => s.trim());
+
+      if (symptoms.includes('fever') && symptoms.includes('cough') && symptoms.includes('fatigue')) {
+        return "You may be experiencing symptoms of the flu.";
+      }
+      if (symptoms.includes('sore throat') && symptoms.includes('runny nose')) {
+        return "These symptoms suggest you might have a common cold.";
+      }
+      if (symptoms.includes('headache') && symptoms.includes('nausea') && symptoms.includes('sensitivity to light')) {
+        return "Possible signs of a migraine.";
+      }
+      if (symptoms.includes('fever') && symptoms.includes('rash')) {
+        return "This could indicate a viral infection. Please consult a doctor.";
+      }
+      if (symptoms.includes('allergy') || symptoms.includes('sneezing') || symptoms.includes('itchy eyes')) {
+        return "You may be experiencing an allergic reaction.";
+      }
+      if (symptoms.length === 0 || symptomText.trim() === '') {
+        return "Please enter some symptoms to analyze.";
+      }
+      return "Symptoms unclear. Please consult a healthcare provider.";
+    }
+
+    document.getElementById("check-btn").addEventListener("click", () => {
+      const input = document.getElementById("symptoms").value;
+      const resultDiv = document.getElementById("result");
+      const analysis = analyzeSymptoms(input);
+      resultDiv.textContent = analysis;
+      resultDiv.style.display = 'block';
+    });
+  </script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
